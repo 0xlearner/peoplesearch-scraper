@@ -1,0 +1,6 @@
+/target
+/recon
+/output
+iproyal-proxy.txt
+*.session.json
+/sessions

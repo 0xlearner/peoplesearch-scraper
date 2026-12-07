@@ -1,0 +1,37 @@
+[package]
+name = "peoplesearch-scraper"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.98"
+description = "People-search scrapers built on chromint's Chrome-accurate HTTP client"
+publish = false
+
+[dependencies]
+chromint = { git = "https://gitlab.com/0xlearner-group/chromint.git", tag = "v0.5.7" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "fs"] }
+async-trait = "0.1"
+scraper = "0.24"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+url = "2"
+rand = "0.9"
+regex = "1"
+percent-encoding = "2"
+base64 = "0.22"
+sha2 = "0.10"
+hex = "0.4"
+futures = "0.3"
+
+# Required by chromint (copied from chromint's Cargo.toml at v0.5.7).
+[patch.crates-io]
+wreq = { git = "https://github.com/0x676e67/wreq", rev = "aa9644fb2cd71cd6b4b6d85a505bd50b2a13b77a" }
+btls = { git = "https://github.com/0x676e67/btls", rev = "8879c026b548c25441f83ff58b39d7e22ba1b5b1" }
+btls-sys = { git = "https://github.com/0x676e67/btls", rev = "8879c026b548c25441f83ff58b39d7e22ba1b5b1" }
+tokio-btls = { git = "https://github.com/0x676e67/btls", rev = "8879c026b548c25441f83ff58b39d7e22ba1b5b1" }
+http2 = { git = "https://github.com/0x676e67/http2", rev = "3219d38910c22105ea7fc5464696f26589432e9c" }
+netty = { git = "https://github.com/0x676e67/netty", rev = "314db585d85e7ea9c15535f458e7324b800fc702" }
